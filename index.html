@@ -10,33 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/styles.css" />
 </head>
-<style>
-  .room-card .btn-whatsapp[aria-disabled="true"] { background:#9ca3af; border-color:#9ca3af; cursor:not-allowed; }
-</style>
-<script>
-  document.querySelectorAll('.room-card').forEach(function (card) {
-    var badge = card.querySelector('[data-availability-badge]');
-    var button = card.querySelector('.btn-whatsapp');
-    var link = button.getAttribute('href');
-
-    function update() {
-      var text = badge.textContent;
-      var open = /available/i.test(text) && !/unavailable|not available|fully/i.test(text);
-      if (open) {
-        button.setAttribute('href', link);
-        button.removeAttribute('aria-disabled');
-        button.textContent = 'Enquire on WhatsApp';
-      } else {
-        button.removeAttribute('href');
-        button.setAttribute('aria-disabled', 'true');
-        button.textContent = /checking/i.test(text) ? 'Checking availability...' : 'Fully Booked';
-      }
-    }
-
-    new MutationObserver(update).observe(badge, { childList: true, characterData: true, subtree: true });
-    update();
-  });
-</script>
 <body>
 
 <!-- =========================================================
